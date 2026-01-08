@@ -1,0 +1,256 @@
+/* Sidebar - Matching Figma Design Exactly */
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 24px;
+  width: 256px;
+  height: 100vh;
+  background: #151B38;
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1000;
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+  font-family: 'Work Sans', sans-serif;
+  overflow-y: auto;
+}
+
+/* Top Section Container */
+.sidebar-top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0px;
+  gap: 72px;
+  margin: 0 auto;
+  width: 208px;
+  flex: none;
+  order: 0;
+  align-self: stretch;
+  flex-grow: 0;
+}
+
+/* Logo */
+.sidebar-logo {
+  width: 208px;
+  height: 24px;
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+}
+
+.sidebar-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Navigation Container */
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0px;
+  gap: 16px;
+  width: 208px;
+  flex: none;
+  order: 1;
+  align-self: stretch;
+  flex-grow: 0;
+}
+
+/* Navigation Item */
+.sidebar-item {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 8px;
+  gap: 8px;
+  width: 208px;
+  height: 41px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  flex: none;
+  align-self: stretch;
+  flex-grow: 0;
+  border-left: 2px solid transparent;
+}
+
+/* Active Navigation Item */
+.sidebar-item.active {
+  background: rgba(255, 255, 255, 0.03);
+  border-left: 2px solid #FFFFFF;
+  box-shadow: 0px 4px 4px rgba(0, 0, 0, 0.07);
+}
+
+/* Inactive Navigation Item */
+.sidebar-item:not(.active) {
+  background: transparent;
+  border-left: 2px solid transparent;
+}
+
+.sidebar-item:hover:not(.active) {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Icon */
+.sidebar-icon {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  order: 0;
+  flex-grow: 0;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.sidebar-item.active .sidebar-icon {
+  color: #FFFFFF;
+}
+
+/* Label */
+.sidebar-item span {
+  font-family: 'Work Sans';
+  font-style: normal;
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 140%;
+  color: rgba(255, 255, 255, 0.75);
+  flex: none;
+  order: 1;
+  flex-grow: 0;
+}
+
+.sidebar-item.active span {
+  font-weight: 600;
+  color: #FFFFFF;
+}
+
+/* Footer Container */
+.sidebar-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0px;
+  gap: 16px;
+  margin: 0 auto;
+  width: 208px;
+  flex: none;
+  order: 1;
+  align-self: stretch;
+  flex-grow: 0;
+}
+
+/* Help Center Item */
+.sidebar-footer .sidebar-item:first-child {
+  width: 208px;
+}
+
+/* Log out Item */
+.sidebar-footer .sidebar-item:last-child {
+  width: 113px;
+}
+
+/* Hamburger Menu Button - Hidden by default (desktop) */
+.sidebar-hamburger {
+  display: none;
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 1001;
+  background: #151B38;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 24px;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+.sidebar-hamburger:hover {
+  background: #1f2540;
+}
+
+.sidebar-hamburger:active {
+  transform: scale(0.95);
+}
+
+/* Mobile Overlay */
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 999;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 1023px) {
+  .sidebar-hamburger {
+    display: flex;
+  }
+
+  .sidebar-overlay {
+    display: block;
+  }
+
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    width: 280px;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+  }
+
+  .sidebar.mobile-open {
+    transform: translateX(0);
+  }
+
+  .sidebar-top,
+  .sidebar-nav,
+  .sidebar-footer {
+    width: 100%;
+  }
+
+  .sidebar-logo,
+  .sidebar-item {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 100%;
+    max-width: 320px;
+  }
+
+  .sidebar-hamburger {
+    top: 16px;
+    left: 16px;
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+  }
+}
